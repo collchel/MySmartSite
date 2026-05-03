@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Киносоветчик по настроению и жанру</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #1a1e2c 0%, #2a2f3f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 42px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .card-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #FFD166, #F4A261);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .card-header p {
+            color: #b9c2d4;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card-body {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #eef2ff;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(20, 24, 36, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 28px;
+            font-size: 1rem;
+            color: #f0f3fa;
+            transition: all 0.2s ease;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #F4A261;
+            background: rgba(20, 24, 36, 0.9);
+            box-shadow: 0 0 0 3px rgba(244, 162, 97, 0.2);
+        }
+
+        textarea::placeholder, input::placeholder {
+            color: #8e98af;
+        }
+
+        button {
+            background: linear-gradient(95deg, #F4A261, #E76F51);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 1.8rem;
+            font-size: 1.05rem;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: linear-gradient(95deg, #E76F51, #F4A261);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.2rem 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 32px;
+            border-left: 5px solid #F4A261;
+            color: #f5f7fe;
+            word-break: break-word;
+            line-height: 1.4;
+            font-size: 1.05rem;
+        }
+
+        .result-box strong {
+            color: #FFD966;
+            font-weight: 600;
+        }
+
+        .result-placeholder {
+            color: #a0a9c2;
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 2rem 1.5rem;
+            font-size: 0.75rem;
+            color: #6f7a96;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 1rem; }
+            .card-body { padding: 1.5rem; }
+            .card-header h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="card-header">
+        <h1>🎬 Киносоветчик</h1>
+        <p>учтём настроение + любимый жанр</p>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="form-group">
+                <label>📝 Ваше состояние или мысли</label>
+                <textarea name="message" rows="3" placeholder="Пример: Сегодня отличная погода, я полон энергии и хочу смеяться...">{{ user_text }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>🎞️ Жанр (необязательно)</label>
+                <input type="text" name="genre" placeholder="комедия, триллер, фантастика, мелодрама..." value="{{ genre_input }}">
+            </div>
+            <button type="submit">✨ Подобрать фильм ✨</button>
+        </form>
+
+        <div class="result-box">
+            {% if recommendation %}
+                {{ recommendation|safe }}
+            {% else %}
+                <span class="result-placeholder">🍿 Здесь появится рекомендация после отправки формы.</span>
+            {% endif %}
+        </div>
+    </div>
+    <footer>
+        ⚡ анализ настроения + нейросеть GPT-3 (ruGPT‑3) | фильм подбирается по вашему запросу
+    </footer>
+</div>
+</body>
+</html>
